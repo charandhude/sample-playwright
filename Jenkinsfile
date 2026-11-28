@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout Git') {
             steps {
-                git branch: 'main', url: 'https://github.com/charandhude/sample-playwright.git'
+                git branch: 'main', credentialsId: 'gh-key', url: 'git@github.com:charandhude/sample-playwright.git'
             }
         }
         stage('Install Deps') {
