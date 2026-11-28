@@ -16,4 +16,15 @@ test('runs Speedtest for 40 seconds', async ({ page }) => {
   await page.getByRole('button', { name: /start speed test/i }).click();
 
   await page.waitForTimeout(40_000);
+
+  if (await privacyDialog.isVisible()) {
+    await privacyDialog.getByRole('button', { name: 'Continue' }).click();
+  }
+  const dismissButton = page.getByRole('button', { name: 'Dismiss' });
+  if (await dismissButton.isVisible()) {
+    await dismissButton.click();
+  }
+
+  await page.getByRole('banner').getByRole('button').first().click();
+  await page.getByRole('menuitem', { name: 'About', exact: true }).click();
 });
